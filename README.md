@@ -1,5 +1,4 @@
 # Ex04 Simple Calculator - React Project
-## Date:
 
 ## AIM
 To  develop a Simple Calculator using React.js with clean and responsive design, ensuring a smooth user experience across different screen sizes.
@@ -46,9 +45,143 @@ Deploy the website.
 Upload to GitHub Pages for free hosting.
 
 ## PROGRAM
+## calculator.css
+```css
+.calculator {
+  width: 300px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #222;
+  text-align: center;
+}
 
+.display {
+  width: 100%;
+  height: 50px;
+  font-size: 1.5em;
+  text-align: right;
+  margin-bottom: 10px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  background-color: #333;
+  color: white;
+}
 
-## OUTPUT
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 15px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #444;
+  color: white;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #666;
+}
+
+.clear {
+  grid-column: span 4;
+  background-color: red;
+}
+
+.clear:hover {
+  background-color: darkred;
+}
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh; 
+  justify-content: center;
+  background-color: #121212;
+  color: white;
+}
+footer {
+  margin-top: 20px;
+  padding: 10px;
+  font-size: 1rem;
+  color: #bbb;
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+}
+```
+## calculator.js
+```js
+import React, { useState } from "react";
+import "./Calculator.css";
+
+const Calculator = () => {
+  const [input, setInput] = useState("");
+
+  const handleClick = (value) => {
+    setInput((prev) => prev + value);
+  };
+
+  const handleClear = () => {
+    setInput("");
+  };
+
+  const handleCalculate = () => {
+    try {
+      setInput(eval(input).toString()); // Evaluate the input expression
+    } catch (error) {
+      setInput("Error");
+    }
+  };
+
+  return (
+    <div className="calculator">
+      <input type="text" value={input} readOnly className="display" />
+      <div className="buttons">
+        {["7", "8", "9", "/", "4", "5", "6", "*", "1", "2", "3", "-", "0", ".", "=", "+"].map((char) => (
+          <button key={char} onClick={() => (char === "=" ? handleCalculate() : handleClick(char))}>
+            {char}
+          </button>
+        ))}
+        <button className="clear" onClick={handleClear}>
+          C
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Calculator;
+```
+## APP.JS
+```js
+import React from "react";
+import Calculator from "./components/Calculator";
+
+function App() {
+  return (
+    <div className="App">
+      <h1 style={{ textAlign: "center", color: "#fff" }}>Simple Calculator</h1>
+      <Calculator />
+    </div>
+  );
+}
+
+export default App;
+```
+## OUTPUT:
+![Screenshot 2025-05-06 104416 (6)](https://github.com/user-attachments/assets/b23c2aff-b5b0-4ccc-bef9-813bb2b443b6)
+
+![Screenshot 2025-05-06 104428](https://github.com/user-attachments/assets/78892c7e-423a-4792-8f05-082ddec5f373)
+
 
 
 ## RESULT
